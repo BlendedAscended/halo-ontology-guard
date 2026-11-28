@@ -1,0 +1,52 @@
+{
+  "generator": "jack-exec/tools/freeze_halo_eval_rows.py",
+  "manifest_sha256": "35071acebeee2758aa4bd4ebf57f21eb0f40dc2653e364524e5bb55cf6ed8365",
+  "min_rows_per_vertical": 64,
+  "selection": "sort by id asc; take first 64 per task_type",
+  "source": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/ontology_guard/grpo_eval.jsonl",
+  "source_sha256": "ea0550b265e8a20a575e24776f53e316191979d5b5369e486914c3cebd690e40",
+  "total_frozen_rows": 320,
+  "vertical_count": 5,
+  "verticals": {
+    "forge_treg_planner": {
+      "available_rows": 69,
+      "first_id": "trg-00017",
+      "last_id": "trg-00659",
+      "path": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/frozen_eval/forge_treg_planner.jsonl",
+      "rows": 64,
+      "sha256": "1898fe3e76924d6fd487a8f67d0c5cf6f95a45e9507b6513adcc57d96902d7b0"
+    },
+    "jev_triage_hitl": {
+      "available_rows": 288,
+      "first_id": "jev-00002",
+      "last_id": "jev-00650",
+      "path": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/frozen_eval/jev_triage_hitl.jsonl",
+      "rows": 64,
+      "sha256": "d5756fc38fe1dee20a707f8ca64c5998ee4ab0ddf6485c4c8180c1f1060bff73"
+    },
+    "ontology_command_compiler": {
+      "available_rows": 361,
+      "first_id": "ont-00025",
+      "last_id": "ont-00677",
+      "path": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/frozen_eval/ontology_command_compiler.jsonl",
+      "rows": 64,
+      "sha256": "ea09edf50635d6895274cc5abaa1e4751877cc58ac5e3b82f0f475ca09f9ea15"
+    },
+    "opposite_family_verifier": {
+      "available_rows": 121,
+      "first_id": "ver-00000",
+      "last_id": "ver-00675",
+      "path": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/frozen_eval/opposite_family_verifier.jsonl",
+      "rows": 64,
+      "sha256": "b8c2d65af9817340905ff019ac370bd5988f477738a02d52d7d977b061779f76"
+    },
+    "voice_front_desk": {
+      "available_rows": 182,
+      "first_id": "voc-00004",
+      "last_id": "voc-00571",
+      "path": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/frozen_eval/voice_front_desk.jsonl",
+      "rows": 64,
+      "sha256": "7406f3244f5565671e0e67a8799d3281742bf538d5e967aec4127b71b5a64b57"
+    }
+  }
+}

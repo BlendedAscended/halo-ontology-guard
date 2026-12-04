@@ -1,0 +1,65 @@
+{
+  "generator": "jack-exec/tools/halo_to_vertex_tuning.py",
+  "format": "vertex-managed-tuning-messages-v1",
+  "role_map": {
+    "assistant": "model"
+  },
+  "chars_per_token": 4,
+  "lanes": [
+    {
+      "lane": "T1",
+      "base_model": "google/gemma-4-E4B-it",
+      "tuning_kind": "lora",
+      "source": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/ontology_guard/sft_all.jsonl",
+      "output": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/vertex_tuning/t1_jev_triage_hitl_gemma.jsonl",
+      "rows": 2652,
+      "task_counts": {
+        "jev_triage_hitl": 2652
+      },
+      "bytes": 2045849,
+      "sha256": "d07ceaf87baad22907e5caa58b7f5be09dd7a8ea6daf845c2c55a0ad82d42f8e",
+      "estimated_training_tokens": 510799,
+      "usd_per_1m_training_tokens": 1.73,
+      "estimated_cost_usd": 0.88
+    },
+    {
+      "lane": "T2",
+      "base_model": "google/gemma-4-26B-A4B-it",
+      "tuning_kind": "lora",
+      "source": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/ontology_guard/sft_ontology_compiler.jsonl",
+      "output": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/vertex_tuning/t2_ontology_compiler_gemma.jsonl",
+      "rows": 3174,
+      "task_counts": {
+        "ontology_command_compiler": 3174
+      },
+      "bytes": 2366229,
+      "sha256": "0dfe3705bc5e4743f76499cf2a4f308ec6186849304f9c2cad8790ac7c011dba",
+      "estimated_training_tokens": 590764,
+      "usd_per_1m_training_tokens": 2.58,
+      "estimated_cost_usd": 1.52
+    },
+    {
+      "lane": "T3",
+      "base_model": "google/gemini-3.1-flash-lite",
+      "tuning_kind": "sft",
+      "source": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/ontology_guard/sft_all.jsonl",
+      "output": "/Users/sandeepsingh/Projects/Project26/halo-ontology-guard/data/vertex_tuning/t3_all_gemini.jsonl",
+      "rows": 9124,
+      "task_counts": {
+        "forge_treg_planner": 651,
+        "jev_triage_hitl": 2652,
+        "ontology_command_compiler": 3174,
+        "opposite_family_verifier": 1079,
+        "voice_front_desk": 1568
+      },
+      "bytes": 7094118,
+      "sha256": "8507f6c555923e92ae12cfd096195747458c20035fe19d6d24d7105857ef8590",
+      "estimated_training_tokens": 1771248,
+      "usd_per_1m_training_tokens": 3.0,
+      "estimated_cost_usd": 5.31
+    }
+  ],
+  "estimated_total_cost_usd": 7.71,
+  "spend_cap_usd": 20.0,
+  "within_cap": true
+}

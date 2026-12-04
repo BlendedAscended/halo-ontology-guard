@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import subprocess
@@ -15,6 +17,38 @@ import urllib.request
 
 BOXED_RE = re.compile(r"\\boxed\{(.+)\}\s*$", re.DOTALL)
 FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
+MANIFEST_SCHEMA_VERSION = "training_manifest.v1"
+
+
+def build_training_manifest(*, model: str, backend: str, suite_sha256: str, grader_sha256: str,
+                            base_revision: str | None = None, quantization: str | None = None,
+                            enable_thinking: bool = False, max_tokens: int = 1536,
+                            runtime_version: str | None = None) -> dict[str, Any]:
+    runtime = {"python": platform.python_version()}
+    if runtime_version:
+        runtime["inference_runtime"] = runtime_version
+    return {
+        "schema_version": MANIFEST_SCHEMA_VERSION,
+        "base_model": model,
+        "base_revision": base_revision,
+        "quantization": quantization,
+        "runtime": runtime,
+        "enable_thinking": enable_thinking,
+        "sampling": {"temperature": 0.0, "max_tokens": max_tokens},
+        "backend": backend,
+        "suite_sha256": suite_sha256,
+        "grader_sha256": grader_sha256,
+    }
+
+
+def summarize_checkpoint_scores(scores: list[float]) -> dict[str, Any]:
+    """Use the best frozen score for promotion while retaining the final score."""
+    if not scores or any(not isinstance(s, (int, float)) or not 0 <= s <= 1 for s in scores):
+        raise ValueError("Checkpoint scores must be a non-empty list in [0, 1]")
+    peak_index = max(range(len(scores)), key=scores.__getitem__)
+    return {"peak_frozen_score": scores[peak_index], "peak_checkpoint_index": peak_index,
+            "final_frozen_score": scores[-1], "promotion_score": scores[peak_index],
+            "promotion_basis": "peak_frozen_score"}
 
 
 def extract_boxed_json(text: str) -> dict[str, Any] | None:
@@ -280,6 +314,7 @@ def run_live_benchmark(
         "dataset": str(dataset_path),
         "limit_per_task": limit_per_task,
         "total_sample_rows": len(sample),
+        "suite_sha256": sha256(dataset_path.read_bytes()).hexdigest(),
         "models": model_reports,
     }
 
@@ -307,12 +342,16 @@ def render_markdown_table(report: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Verify OntologyGuard RLVR dataset or benchmark live endpoints.")
     ap.add_argument("--mode", choices=("oracle", "live"), default="oracle")
-    ap.add_argument("--dataset", type=Path, default=Path("data/ontology_guard/grpo_eval.jsonl"))
+    ap.add_argument("--dataset", type=Path, default=Path("data/frozen_eval/ontology_command_compiler.jsonl"))
     ap.add_argument("--backend", choices=("openrouter", "vllm", "vertex"), default="openrouter")
     ap.add_argument("--models", default="google/gemma-4-26b-a4b-it,thinkingmachines/inkling-2-mini,qwen/qwen3.8-flash")
-    ap.add_argument("--limit-per-task", type=int, default=6)
+    ap.add_argument("--limit-per-task", type=int, default=64)
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--max-tokens", type=int, default=1536)
+    ap.add_argument("--base-revision", help="Immutable base model revision for the run receipt")
+    ap.add_argument("--quantization", help="Quantization label for the run receipt")
+    ap.add_argument("--runtime-version", default=None, help="Explicit inference runtime version for the run receipt")
+    ap.add_argument("--enable-thinking", action="store_true", help="Record thinking enabled; default is disabled")
     ap.add_argument("--env-file", type=Path, default=None)
     ap.add_argument("--out-json", type=Path, default=None)
     ap.add_argument("--out-md", type=Path, default=None)
@@ -333,6 +372,15 @@ def main(argv: list[str] | None = None) -> int:
         max_tokens=args.max_tokens,
         env_file=args.env_file,
     )
+    grader_sha = sha256(Path(__file__).read_bytes()).hexdigest()
+    for model_report in report["models"]:
+        model_report["manifest"] = build_training_manifest(
+            model=model_report["model"], backend=args.backend,
+            suite_sha256=report["suite_sha256"], grader_sha256=grader_sha,
+            base_revision=args.base_revision, quantization=args.quantization,
+            enable_thinking=args.enable_thinking, max_tokens=args.max_tokens,
+            runtime_version=args.runtime_version,
+        )
     if args.out_json:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
         args.out_json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

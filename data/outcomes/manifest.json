@@ -1,0 +1,95 @@
+{
+  "commands": [
+    "bash scripts/fetch_outcomes.sh",
+    "python3 scripts/extract_outcomes.py --root . --adr-dir \"$HOME/Documents/Obsidian Vault/System/ADRs\" --as-of 2026-12-04T23:59:59Z --pseudonyms data/outcomes/raw/pseudonyms.json"
+  ],
+  "counts": {
+    "adr_counts": {
+      "accepted": 236,
+      "amended": 3,
+      "complete": 6,
+      "proposed": 20,
+      "retired": 1,
+      "subsumed": 2,
+      "superseded": 23,
+      "superseded-in-part": 1
+    },
+    "as_of": "2026-12-04T23:59:59Z",
+    "excluded_adr_reasons": {
+      "duplicate_adr_id": 12,
+      "missing_adr_id": 1,
+      "missing_leading_status": 2,
+      "unrecognized_status": 1
+    },
+    "excluded_adrs": 16,
+    "excluded_pr_reasons": {
+      "merged_to_non_default_branch": 5,
+      "open": 69
+    },
+    "excluded_prs": 74,
+    "frozen_eval": 70,
+    "pending": 120,
+    "pr_counts": {
+      "closed_unmerged": 49,
+      "merged_held_14d": 101,
+      "merged_recent": 142,
+      "merged_reverted": 0
+    },
+    "total_rows": 584,
+    "train": 394
+  },
+  "data_class": "own_ops",
+  "eval_rule": "first 8 hex digits of SHA-256(repo:number-or-ADR-id), modulo 10 == 0",
+  "hashes": {
+    "counts.json": "8989961c36d0e50ff363d2ce199057f8ba8e18bd3949c800130bc2189d446156",
+    "eval_keys.json": "4694b433666aeb311615a86601e4967bfd14d330eddf73853d77bcd4d9126801",
+    "rows.jsonl": "aed9c942a6a492fa0a0d77fff3be96659acd95db0fc97955dd5190ec9a0a26d3",
+    "scripts/extract_outcomes.py": "463fde5f43a5f1410c6f9602fd77df4e8e629228a2d839c5a1220e311c56f7d7",
+    "scripts/fetch_outcomes.sh": "696b11503a6746e33fbf5b33483950afc8eef205000f8d6f3a31c6e21d2e857c"
+  },
+  "pseudonym_map_sha256": "49008302137977742200ab726c99a115e0b769038cdde5cc798fe43952bb7a9b",
+  "schema_version": "p2-outcomes-v0",
+  "secret_scan": {
+    "findings": {
+      "credential": 0,
+      "email": 0,
+      "mapped_title_name": 0,
+      "phone": 0
+    },
+    "result": "clean"
+  },
+  "sources": {
+    "ai-config-transfer": {
+      "candidates": 100,
+      "default_branch_tip": "c857431bc725c62082816de0677f0551df165759",
+      "graphql_sha256": "09ccf477d7146ced81be35b04dc3fa2362ff72a20c1cbb885397ac3b0bc3babf"
+    },
+    "halo-ontology-guard": {
+      "candidates": 1,
+      "default_branch_tip": "b3a63f4b0fb1175cf0f4d90e0e51119f17a3b608",
+      "graphql_sha256": "795b8bc5d8ee95ebef2ad55fdb1f6711f0c8ed053682310da797976ec54c6cd6"
+    },
+    "jack-exec": {
+      "candidates": 76,
+      "default_branch_tip": "4da7178d69b2a2802dc2d27434f386ff4b3ec7d5",
+      "graphql_sha256": "c3809fa287c98514196514175543c1af65a9c15db5d78f20aa51ab880b8a378c"
+    },
+    "jack-slack": {
+      "candidates": 35,
+      "default_branch_tip": "260c1a8814b2a5d24ffbbea04059c7c9fd8c8f28",
+      "graphql_sha256": "fea7d6292cb58a69b023a1a9b3d037d9528da95ff2a862cd3f6ebf1288148a1b"
+    },
+    "veldon-outreach-engine": {
+      "candidates": 7,
+      "default_branch_tip": "a73e0d3742221aec7f4147734b4d01a503395115",
+      "graphql_sha256": "07e909f2d6b3c094bd71adf43b1b1b268d78fe7fdbeaf2483fc29a5e36125fdd"
+    },
+    "vflow": {
+      "candidates": 147,
+      "default_branch_tip": "570ffdd187c3ff79bafb95907ec43c481c6ddba3",
+      "graphql_sha256": "35fc9c129ffc9280006d99f16ff3020ac4b156eb9622122926345c8ad182c194"
+    }
+  },
+  "title_replacements": 242,
+  "training_rule": "merged_recent outside frozen eval stays pending"
+}

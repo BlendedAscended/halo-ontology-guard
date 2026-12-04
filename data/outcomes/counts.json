@@ -1,0 +1,35 @@
+{
+  "adr_counts": {
+    "accepted": 236,
+    "amended": 3,
+    "complete": 6,
+    "proposed": 20,
+    "retired": 1,
+    "subsumed": 2,
+    "superseded": 23,
+    "superseded-in-part": 1
+  },
+  "as_of": "2026-12-04T23:59:59Z",
+  "excluded_adr_reasons": {
+    "duplicate_adr_id": 12,
+    "missing_adr_id": 1,
+    "missing_leading_status": 2,
+    "unrecognized_status": 1
+  },
+  "excluded_adrs": 16,
+  "excluded_pr_reasons": {
+    "merged_to_non_default_branch": 5,
+    "open": 69
+  },
+  "excluded_prs": 74,
+  "frozen_eval": 70,
+  "pending": 120,
+  "pr_counts": {
+    "closed_unmerged": 49,
+    "merged_held_14d": 101,
+    "merged_recent": 142,
+    "merged_reverted": 0
+  },
+  "total_rows": 584,
+  "train": 394
+}

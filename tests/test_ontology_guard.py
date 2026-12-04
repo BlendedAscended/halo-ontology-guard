@@ -10,11 +10,26 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from eval_ontology_guard import (  # noqa: E402
+    build_training_manifest,
     render_markdown_table,
     run_live_benchmark,
     score_completion,
+    summarize_checkpoint_scores,
     verify_dataset_oracle,
 )
+
+
+def test_training_manifest_and_peak_checkpoint_promotion():
+    manifest = build_training_manifest(model="fixture", backend="vllm", suite_sha256="suite",
+                                       grader_sha256="grader", base_revision="rev", quantization="4bit")
+    assert manifest["schema_version"] == "training_manifest.v1"
+    assert manifest["enable_thinking"] is False
+    assert manifest["sampling"] == {"temperature": 0.0, "max_tokens": 1536}
+    assert summarize_checkpoint_scores([0.4, 0.8, 0.6]) == {
+        "peak_frozen_score": 0.8, "peak_checkpoint_index": 1,
+        "final_frozen_score": 0.6, "promotion_score": 0.8,
+        "promotion_basis": "peak_frozen_score",
+    }
 
 
 def test_halo_configs_and_policies_valid():
